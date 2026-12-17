@@ -4,35 +4,7 @@ import Navbar from "../component/Navbar";
 import Content from "../component/Content";
 import Footer from "../component/Footer";
 import "./ApartmentDetails.css";
-
-function Collapse({ title, children }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="collapse">
-      <button className="collapse-btn" onClick={() => setOpen((o) => !o)}>
-        <span>{title}</span>
-        <span
-          className="collapse-arrow"
-          style={{ transform: open ? "rotate(180deg)" : "none" }}
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="#fff"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <polyline points="6 15 12 9 18 15"></polyline>
-          </svg>
-        </span>
-      </button>
-      {open && <div className="collapse-content">{children}</div>}
-    </div>
-  );
-}
+import Collapse from "../component/Collapse.jsx";
 
 export default function ApartmentDetails() {
   const { id } = useParams();

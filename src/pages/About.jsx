@@ -3,6 +3,7 @@ import Footer from "../component/Footer";
 import "./About.css";
 import { useState } from "react";
 import bannerAbout from "../assets/banner-about.webp";
+import Collapse from "../component/Collapse.jsx";
 
 const dropdowns = [
   {
@@ -43,22 +44,19 @@ function About() {
       <div className="about-container">
         <div className="about-dropdowns">
           {dropdowns.map((item, idx) => (
-            <div key={item.title} className="about-dropdown">
-              <button
-                className="about-dropdown-btn"
-                onClick={() => handleToggle(idx)}
-              >
-                <span>{item.title}</span>
-                <span
-                  className={`about-arrow ${openIndex === idx ? "open" : ""}`}
-                >
-                  &#8964;
-                </span>
-              </button>
-              {openIndex === idx && (
-                <div className="about-dropdown-content">{item.content}</div>
-              )}
-            </div>
+            <Collapse
+              key={item.title}
+              title={item.title}
+              className="about-dropdown"
+              buttonClassName="about-dropdown-btn"
+              arrowClassName="about-arrow"
+              contentClassName="about-dropdown-content"
+              arrow="⌄"
+              isOpen={openIndex === idx}
+              onToggle={() => handleToggle(idx)}
+            >
+              {item.content}
+            </Collapse>
           ))}
         </div>
       </div>
