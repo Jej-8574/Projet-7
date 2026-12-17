@@ -15,8 +15,7 @@ export default function ApartmentGrid() {
         console.error('Erreur:', error);
       });
   }, []);
-
-  // Vérification que apartments est bien un tableau
+console.log("kok")
   if (!Array.isArray(apartments)) {
     return <div>Chargement...</div>;
   }

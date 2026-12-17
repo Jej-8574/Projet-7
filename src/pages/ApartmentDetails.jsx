@@ -40,6 +40,8 @@ export default function ApartmentDetails() {
       });
   }, [id]);
 
+
+// Carousel
   const nextImage = () => {
     if (apartment && apartment.pictures.length > 1) {
       setCurrentImageIndex((prev) => 
@@ -56,12 +58,11 @@ export default function ApartmentDetails() {
     }
   };
 
-  // Pendant le chargement
   if (loading) {
     return <div>Chargement...</div>;
   }
 
-  // Si l'appartement n'existe pas, redirection vers 404
+// retourne sur la 404error
   if (!apartment) {
     return <Navigate to="/404" replace />;
   }
