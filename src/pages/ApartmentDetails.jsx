@@ -1,6 +1,6 @@
 import { useParams, Navigate } from "react-router-dom";
 import { useState, useEffect } from "react";
-import Navbar from "../component/navbar";
+import Navbar from "../component/Navbar";
 import Content from "../component/Content";
 import Footer from "../component/Footer";
 import "./ApartmentDetails.css";
@@ -9,10 +9,24 @@ function Collapse({ title, children }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="collapse">
-      <button className="collapse-btn" onClick={() => setOpen(o => !o)}>
+      <button className="collapse-btn" onClick={() => setOpen((o) => !o)}>
         <span>{title}</span>
-        <span className="collapse-arrow" style={{transform: open ? "rotate(180deg)" : "none"}}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 15 12 9 18 15"></polyline></svg>
+        <span
+          className="collapse-arrow"
+          style={{ transform: open ? "rotate(180deg)" : "none" }}
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#fff"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <polyline points="6 15 12 9 18 15"></polyline>
+          </svg>
         </span>
       </button>
       {open && <div className="collapse-content">{children}</div>}
@@ -27,33 +41,32 @@ export default function ApartmentDetails() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
-    fetch('/Projet-7/logements.json')
-      .then(response => response.json())
-      .then(data => {
-        const foundApartment = data.find(apt => apt.id === id);
+    fetch("/Projet-7/logements.json")
+      .then((response) => response.json())
+      .then((data) => {
+        const foundApartment = data.find((apt) => apt.id === id);
         setApartment(foundApartment);
         setLoading(false);
       })
-      .catch(error => {
-        console.error('Erreur:', error);
+      .catch((error) => {
+        console.error("Erreur:", error);
         setLoading(false);
       });
   }, [id]);
 
-
-// Carousel
+  // Carousel
   const nextImage = () => {
     if (apartment && apartment.pictures.length > 1) {
-      setCurrentImageIndex((prev) => 
-        prev === apartment.pictures.length - 1 ? 0 : prev + 1
+      setCurrentImageIndex((prev) =>
+        prev === apartment.pictures.length - 1 ? 0 : prev + 1,
       );
     }
   };
 
   const prevImage = () => {
     if (apartment && apartment.pictures.length > 1) {
-      setCurrentImageIndex((prev) => 
-        prev === 0 ? apartment.pictures.length - 1 : prev - 1
+      setCurrentImageIndex((prev) =>
+        prev === 0 ? apartment.pictures.length - 1 : prev - 1,
       );
     }
   };
@@ -62,7 +75,7 @@ export default function ApartmentDetails() {
     return <div>Chargement...</div>;
   }
 
-// retourne sur la 404error
+  // retourne sur la 404error
   if (!apartment) {
     return <Navigate to="/404" replace />;
   }
@@ -74,17 +87,23 @@ export default function ApartmentDetails() {
         <div className="apartment-details">
           <div className="apartment-gallery">
             <div className="carousel-container">
-              <img 
-                src={apartment.pictures[currentImageIndex]} 
-                alt={`${apartment.title} - Image ${currentImageIndex + 1}`} 
+              <img
+                src={apartment.pictures[currentImageIndex]}
+                alt={`${apartment.title} - Image ${currentImageIndex + 1}`}
                 className="carousel-image"
               />
               {apartment.pictures.length > 1 && (
                 <>
-                  <button className="carousel-btn carousel-btn-prev" onClick={prevImage}>
+                  <button
+                    className="carousel-btn carousel-btn-prev"
+                    onClick={prevImage}
+                  >
                     &#8249;
                   </button>
-                  <button className="carousel-btn carousel-btn-next" onClick={nextImage}>
+                  <button
+                    className="carousel-btn carousel-btn-next"
+                    onClick={nextImage}
+                  >
                     &#8250;
                   </button>
                   <div className="carousel-counter">
@@ -100,18 +119,31 @@ export default function ApartmentDetails() {
               <p className="apartment-location">{apartment.location}</p>
               <div className="apartment-tags">
                 {apartment.tags.map((tag, i) => (
-                  <span className="tag" key={i}>{tag}</span>
+                  <span className="tag" key={i}>
+                    {tag}
+                  </span>
                 ))}
               </div>
             </div>
             <div className="apartment-host-rating">
               <div className="apartment-host">
                 <span className="host-name">{apartment.host.name}</span>
-                <img src={apartment.host.picture} alt={apartment.host.name} className="host-picture" />
+                <img
+                  src={apartment.host.picture}
+                  alt={apartment.host.name}
+                  className="host-picture"
+                />
               </div>
               <div className="apartment-rating">
                 {[...Array(5)].map((_, i) => (
-                  <span key={i} className={i < parseInt(apartment.rating) ? "star filled" : "star"}>★</span>
+                  <span
+                    key={i}
+                    className={
+                      i < parseInt(apartment.rating) ? "star filled" : "star"
+                    }
+                  >
+                    ★
+                  </span>
                 ))}
               </div>
             </div>

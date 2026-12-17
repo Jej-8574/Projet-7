@@ -1,6 +1,6 @@
-import Navbar from "./navbar";
+import Navbar from "./Navbar";
 import Footer from "./Footer";
-import "./about.css";
+import "./About.css";
 import { useState } from "react";
 import bannerAbout from "../assets/banner-about.png.jpg";
 
@@ -38,11 +38,7 @@ function About() {
     <>
       <Navbar />
 
-      <img
-        src={bannerAbout}
-        alt="Montagnes"
-        className="about-banner"
-      />
+      <img src={bannerAbout} alt="Montagnes" className="about-banner" />
 
       <div className="about-container">
         <div className="about-dropdowns">

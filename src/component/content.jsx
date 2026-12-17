@@ -1,4 +1,4 @@
-import "./content.css";
+import "./Content.css";
 
 function Content({ children }) {
   return <div className="content">{children}</div>;

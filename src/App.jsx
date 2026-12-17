@@ -1,6 +1,6 @@
-import Navbar from "./component/navbar";
+import Navbar from "./component/Navbar";
 import "./App.css";
-import Banner from "./component/banner";
+import Banner from "./component/Banner";
 import ApartmentGrid from "./component/ApartmentGrid";
 import Content from "./component/Content.jsx";
 import Footer from "./component/Footer.jsx";
