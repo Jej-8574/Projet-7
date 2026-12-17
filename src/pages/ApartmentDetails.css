@@ -1,91 +1,27 @@
-
-.apartment-gallery {
-  margin-bottom: 30px;
-}
-
 .apartment-details {
   margin: 0 auto;
   padding: 0 20px;
 }
 
 .apartment-details-title {
+  margin: 20px 0 10px;
   color: #ff6060;
   font-size: 36px;
   font-weight: 500;
-  margin: 20px 0 10px 0;
   line-height: 1.2;
 }
 
 .apartment-location {
+  margin: 0 0 30px;
   color: black;
   font-size: 18px;
-  font-weight: 500;
-  margin: 0 0 30px 0;
-}
-
-.carousel-container {
-  position: relative;
-  width: 100%;
-  height: 415px;
-  border-radius: 25px;
-  overflow: hidden;
-}
-
-.carousel-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  font-size: 100px;
-  color: white;
-  width: 100px;
-  height: 100px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.3s;
-  z-index: 2;
-  font-weight: bold;
-}
-
-.carousel-btn:hover {
-  opacity: 0.8;
-}
-
-.carousel-btn-prev {
-  left: 20px;
-}
-
-.carousel-btn-next {
-  right: 20px;
-}
-
-.carousel-counter {
-  position: absolute;
-  bottom: 20px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: none;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 16px;
   font-weight: 500;
 }
 
 .apartment-header {
   display: flex;
-  justify-content: space-between;
   align-items: flex-start;
+  justify-content: space-between;
   gap: 40px;
   margin-bottom: 30px;
 }
@@ -124,8 +60,8 @@
 }
 
 .star {
-  font-size: 30px;
   color: #e3e3e3;
+  font-size: 30px;
 }
 
 .star.filled {
@@ -134,35 +70,35 @@
 
 .tag {
   display: inline-block;
-  background: #ff6060;
-  color: #fff;
-  font-weight: 500;
-  font-size: 14px;
-  border: none;
-  border-radius: 10px;
-  padding: 4px 20px;
   margin-right: 10px;
   margin-bottom: 10px;
+  padding: 4px 20px;
+  border: none;
+  border-radius: 10px;
+  background: #ff6060;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
   text-align: center;
 }
 
 .collapse {
-  margin-bottom: 20px;
   flex: 1;
+  margin-bottom: 20px;
 }
 
 .collapse-btn {
-  width: 100%;
-  background: #ff6060;
-  color: #fff;
-  font-weight: 700;
-  font-size: 22px;
-  border: none;
-  border-radius: 10px;
-  padding: 18px 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  width: 100%;
+  padding: 18px 32px;
+  border: none;
+  border-radius: 10px;
+  background: #ff6060;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
   cursor: pointer;
   transition: background 0.2s;
 }
@@ -177,14 +113,18 @@
   transition: transform 0.3s;
 }
 
+.collapse-arrow.open {
+  transform: rotate(180deg);
+}
+
 .collapse-content {
+  margin-top: -10px;
+  padding: 20px 32px;
+  border-radius: 0 0 10px 10px;
   background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   color: #ff6060;
   font-size: 18px;
-  border-radius: 0 0 10px 10px;
-  padding: 20px 32px;
-  margin-top: -10px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
 }
 
 .apartment-details-content {
@@ -193,51 +133,24 @@
   margin-top: 30px;
 }
 
-/* Responsive pour mobile */
-
 @media (max-width: 900px) {
   .apartment-details-content {
     flex-direction: column;
     gap: 20px;
   }
-  
+
   .collapse-btn {
+    padding: 14px 18px;
     font-size: 18px;
-    padding: 14px 18px;
   }
-  
+
   .collapse-content {
-    font-size: 16px;
     padding: 14px 18px;
+    font-size: 16px;
   }
 }
 
 @media (max-width: 480px) {
-  .carousel-container {
-    height: 255px;
-    border-radius: 10px;
-  }
-  
-  .carousel-btn {
-    width: 60px;
-    height: 60px;
-    font-size: 60px;
-  }
-  
-  .carousel-btn-prev {
-    left: 10px;
-  }
-  
-  .carousel-btn-next {
-    right: 10px;
-  }
-  
-  .carousel-counter {
-    bottom: 10px;
-    font-size: 12px;
-    padding: 4px 8px;
-  }
-
   .apartment-header {
     flex-direction: column;
     gap: 15px;
@@ -245,8 +158,8 @@
 
   .apartment-host-rating {
     flex-direction: row;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     width: 100%;
   }
 
@@ -280,30 +193,28 @@
   }
 
   .apartment-location {
-    font-size: 14px;
     margin-bottom: 15px;
+    font-size: 14px;
   }
 
   .tag {
-    font-size: 10px;
-    padding: 2px 15px;
     margin-right: 5px;
     margin-bottom: 5px;
+    padding: 2px 15px;
+    font-size: 10px;
   }
 
   .apartment-details-content {
-    flex-direction: column;
     gap: 15px;
   }
 
   .collapse-btn {
-    font-size: 16px;
     padding: 12px 15px;
+    font-size: 16px;
   }
 
   .collapse-content {
-    font-size: 14px;
     padding: 12px 15px;
+    font-size: 14px;
   }
 }
-

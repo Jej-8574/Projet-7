@@ -1,16 +1,16 @@
-import { useParams, Navigate } from "react-router-dom";
-import { useState, useEffect } from "react";
-import Navbar from "../component/Navbar";
+import { useEffect, useState } from "react";
+import { Navigate, useParams } from "react-router-dom";
+import Carousel from "../component/Carousel.jsx";
+import Collapse from "../component/Collapse.jsx";
 import Content from "../component/Content";
 import Footer from "../component/Footer";
+import Navbar from "../component/Navbar";
 import "./ApartmentDetails.css";
-import Collapse from "../component/Collapse.jsx";
 
 export default function ApartmentDetails() {
   const { id } = useParams();
   const [apartment, setApartment] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   useEffect(() => {
     fetch("/Projet-7/logements.json")
@@ -26,28 +26,10 @@ export default function ApartmentDetails() {
       });
   }, [id]);
 
-  // Carousel
-  const nextImage = () => {
-    if (apartment && apartment.pictures.length > 1) {
-      setCurrentImageIndex((prev) =>
-        prev === apartment.pictures.length - 1 ? 0 : prev + 1,
-      );
-    }
-  };
-
-  const prevImage = () => {
-    if (apartment && apartment.pictures.length > 1) {
-      setCurrentImageIndex((prev) =>
-        prev === 0 ? apartment.pictures.length - 1 : prev - 1,
-      );
-    }
-  };
-
   if (loading) {
     return <div>Chargement...</div>;
   }
 
-  // retourne sur la 404error
   if (!apartment) {
     return <Navigate to="/404" replace />;
   }
@@ -57,46 +39,26 @@ export default function ApartmentDetails() {
       <Navbar />
       <Content>
         <div className="apartment-details">
-          <div className="apartment-gallery">
-            <div className="carousel-container">
-              <img
-                src={apartment.pictures[currentImageIndex]}
-                alt={`${apartment.title} - Image ${currentImageIndex + 1}`}
-                className="carousel-image"
-              />
-              {apartment.pictures.length > 1 && (
-                <>
-                  <button
-                    className="carousel-btn carousel-btn-prev"
-                    onClick={prevImage}
-                  >
-                    &#8249;
-                  </button>
-                  <button
-                    className="carousel-btn carousel-btn-next"
-                    onClick={nextImage}
-                  >
-                    &#8250;
-                  </button>
-                  <div className="carousel-counter">
-                    {currentImageIndex + 1}/{apartment.pictures.length}
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
+          <Carousel
+            key={apartment.id}
+            pictures={apartment.pictures}
+            title={apartment.title}
+          />
+
           <div className="apartment-header">
             <div className="apartment-main-info">
               <h1 className="apartment-details-title">{apartment.title}</h1>
               <p className="apartment-location">{apartment.location}</p>
+
               <div className="apartment-tags">
-                {apartment.tags.map((tag, i) => (
-                  <span className="tag" key={i}>
+                {apartment.tags.map((tag, index) => (
+                  <span className="tag" key={index}>
                     {tag}
                   </span>
                 ))}
               </div>
             </div>
+
             <div className="apartment-host-rating">
               <div className="apartment-host">
                 <span className="host-name">{apartment.host.name}</span>
@@ -106,12 +68,15 @@ export default function ApartmentDetails() {
                   className="host-picture"
                 />
               </div>
+
               <div className="apartment-rating">
-                {[...Array(5)].map((_, i) => (
+                {[...Array(5)].map((_, index) => (
                   <span
-                    key={i}
+                    key={index}
                     className={
-                      i < parseInt(apartment.rating) ? "star filled" : "star"
+                      index < parseInt(apartment.rating, 10)
+                        ? "star filled"
+                        : "star"
                     }
                   >
                     ★
@@ -120,14 +85,16 @@ export default function ApartmentDetails() {
               </div>
             </div>
           </div>
+
           <div className="apartment-details-content">
             <Collapse title="Description">
               <p>{apartment.description}</p>
             </Collapse>
+
             <Collapse title="Équipements">
               <ul>
-                {apartment.equipments.map((eq, i) => (
-                  <li key={i}>{eq}</li>
+                {apartment.equipments.map((equipment, index) => (
+                  <li key={index}>{equipment}</li>
                 ))}
               </ul>
             </Collapse>
