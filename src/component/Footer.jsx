@@ -1,5 +1,5 @@
 import "./Footer.css";
-import logoBlack from "../assets/logo-black.png";
+import logoBlack from "../assets/logo-black.webp";
 
 function Footer() {
   return (

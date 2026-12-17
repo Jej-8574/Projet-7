@@ -1,6 +1,6 @@
 .banner {
   max-width: 100%;
-  background: url("/Projet-7/banner.png") center / cover no-repeat;
+  background: url("/Projet-7/banner.webp") center / cover no-repeat;
   min-height: 200px;
   border-radius: 25px;
   overflow: hidden;
@@ -16,7 +16,7 @@
   text-align: center;
   margin: 0;
   padding: 0 20px;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 /* Responsive pour mobile */
@@ -27,7 +27,7 @@
     border-radius: 10px;
     margin-bottom: 1rem;
   }
-  
+
   .banner-text {
     font-size: 24px;
     padding: 0 15px;

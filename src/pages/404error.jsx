@@ -1,5 +1,5 @@
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import Navbar from "../component/Navbar";
+import Footer from "../component/Footer";
 import { Link } from "react-router-dom";
 import "./404error.css";
 

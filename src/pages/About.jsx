@@ -1,8 +1,8 @@
-import Navbar from "./Navbar";
-import Footer from "./Footer";
+import Navbar from "../component/Navbar";
+import Footer from "../component/Footer";
 import "./About.css";
 import { useState } from "react";
-import bannerAbout from "../assets/banner-about.png.jpg";
+import bannerAbout from "../assets/banner-about.webp";
 
 const dropdowns = [
   {
